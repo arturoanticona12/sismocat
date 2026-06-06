@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sismocat — Eliminación de duplicados (paso 2.1)</title>
+  <link rel="preconnect" href="https://cdn.plot.ly" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>sismocat</h1>
+      <p class="tagline">Eliminación de eventos duplicados &mdash; paso 2.1 de
+        Tarazona et al. (2023), catálogo sísmico de subducción del Perú</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="cards" id="cards" aria-label="Resumen"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Mapa de epicentros</h2>
+        <p class="muted">Eventos conservados vs. duplicados eliminados. La dedup quita el
+          reporte redundante del mismo sismo entre agencias.</p>
+      </div>
+      <div id="map" class="plot tall"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Figura 2a &mdash; Variación por subgrupo</h2>
+          <p class="muted">Variación temporal vs. espacial promedio de cada subgrupo,
+            coloreada por n.&deg; de catálogos del grupo. Baja variación = mismo sismo.</p>
+        </div>
+        <div id="fig2a" class="plot"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Figura 2b &mdash; Densidad bivariada</h2>
+          <p class="muted">Mapa de calor de la densidad de subgrupos en el plano
+            variación temporal &times; espacial.</p>
+        </div>
+        <div id="fig2b" class="plot"></div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Duplicados eliminados por catálogo</h2>
+          <p class="muted">Qué agencia aporta los reportes redundantes.</p>
+        </div>
+        <div id="bycat" class="plot"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Sensibilidad de la ventana temporal</h2>
+          <p class="muted">Duplicados detectados según el umbral &Delta;t (def. 90&nbsp;s).</p>
+        </div>
+        <div id="sens" class="plot"></div>
+      </section>
+    </div>
+
+    <section class="panel method">
+      <h2>Método (resumen)</h2>
+      <ol>
+        <li><strong>Agrupar</strong> eventos a &lt;150&nbsp;km y &lt;30&nbsp;min
+          (componentes conexas). Validado al 99.64&nbsp;% contra la referencia.</li>
+        <li><strong>Subgrupos</strong> con invariante &le;1 evento por catálogo
+          (un sismo = a lo más un reporte por agencia).</li>
+        <li><strong>Representante</strong> por prioridad de tipo de magnitud
+          (Mw&gt;MS&gt;mb&gt;ML) y agencia (pre/post-1960).</li>
+      </ol>
+      <p class="muted">Ventana temporal por defecto 90&nbsp;s (ajustada al offset real de
+        tiempos de origen entre agencias en esta data), 100&nbsp;km, |&Delta;mag|&lt;1.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>sismocat &middot; generado desde <code>seismic_catalogue_pre-declustered_v3.csv</code></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

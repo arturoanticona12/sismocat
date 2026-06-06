@@ -2,6 +2,15 @@
 
 Todas las versiones notables de `sismocat`.
 
+## [0.3.0] — 2026-06-05
+
+### Added
+- **GUI web** (`docs/`, GitHub Pages): dashboard con resumen, mapa de epicentros,
+  Figuras 2a/2b del paper, eliminaciones por catálogo y sensibilidad. Plotly, estática.
+- `sismocat/figures.py`: variación temporal/espacial por subgrupo (datos de Fig. 2a/2b).
+- `docs/build_data.py`: genera `docs/data/results.json` desde el catálogo crudo.
+- QA del dashboard con el navegador headless `browse` (5/5 plots, sin errores JS).
+
 ## [0.2.0] — 2026-06-05
 
 ### Added

@@ -29,6 +29,23 @@ python -m sismocat.cli dedup seismic_catalogue_pre-declustered_v3.csv -o out.csv
     --time-window 90 --space-window 100 --mag-window 1.0
 ```
 
+## GUI / visualización
+
+Dashboard web estático (en `docs/`, desplegado en GitHub Pages):
+
+**https://arturoanticona12.github.io/sismocat/**
+
+Muestra el resultado de la dedup sobre el catálogo real: resumen, mapa de epicentros
+(conservados vs. eliminados), **Figura 2a** (variación temporal vs. espacial por
+subgrupo, coloreada por n.° de catálogos), **Figura 2b** (densidad bivariada),
+eliminaciones por catálogo y sensibilidad de la ventana temporal.
+
+Regenerar los datos del dashboard tras cambiar el catálogo o el método:
+
+```bash
+python docs/build_data.py [INPUT.csv]   # escribe docs/data/results.json
+```
+
 ## Uso como librería
 
 ```python
