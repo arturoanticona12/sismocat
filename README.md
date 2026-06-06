@@ -29,6 +29,18 @@ python -m sismocat.cli dedup seismic_catalogue_pre-declustered_v3.csv -o out.csv
     --time-window 90 --space-window 100 --mag-window 1.0
 ```
 
+## Uso como librería
+
+```python
+from sismocat.io import load_catalog
+from sismocat.pipeline import run_dedup, deduplicated_catalog
+from sismocat.duplicates import DedupConfig
+
+df = load_catalog("seismic_catalogue_pre-declustered_v3.csv")
+res = run_dedup(df, DedupConfig(time_window_s=90))   # agrega g_grupo, g_subgrupo, g_es_duplica...
+limpio = deduplicated_catalog(res)                   # solo eventos conservados
+```
+
 ## El método (y dos mejoras de criterio)
 
 1. **Agrupamiento** (`grouping.py`): eventos a < 150 km y < 30 min se enlazan;

@@ -13,10 +13,10 @@ def haversine_point_to_array(lat0, lon0, lats, lons):
     Vectorizado: devuelve un ``np.ndarray`` del mismo largo que ``lats``.
     """
     p0 = np.radians(lat0)
-    l0 = np.radians(lon0)
+    lam0 = np.radians(lon0)
     p = np.radians(np.asarray(lats, dtype=np.float64))
-    l = np.radians(np.asarray(lons, dtype=np.float64))
+    lam = np.radians(np.asarray(lons, dtype=np.float64))
     dp = p - p0
-    dl = l - l0
+    dl = lam - lam0
     a = np.sin(dp / 2.0) ** 2 + np.cos(p0) * np.cos(p) * np.sin(dl / 2.0) ** 2
     return 2.0 * EARTH_RADIUS_KM * np.arcsin(np.sqrt(a))
