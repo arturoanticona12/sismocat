@@ -12,8 +12,9 @@
   <header class="site-header">
     <div class="wrap">
       <h1>sismocat</h1>
-      <p class="tagline">Eliminación de eventos duplicados &mdash; paso 2.1 de
-        Tarazona et al. (2023), catálogo sísmico de subducción del Perú</p>
+      <p class="tagline">Consolidación + eliminación de duplicados de 12 catálogos
+        sísmicos del Perú &mdash; homogeneización a Mw (Scordilis 2006) + paso 2.1 de
+        Tarazona et al. (2023)</p>
     </div>
   </header>
 
@@ -70,8 +71,12 @@
     <section class="panel method">
       <h2>Método (resumen)</h2>
       <ol>
+        <li><strong>Consolidar</strong> 12 catálogos crudos (IGP, USGS, GCMT, ISC-*,
+          CSN, ANSS, GHE, NOAA, SISRA, SARA) con limpieza de valores.</li>
+        <li><strong>Homogeneizar</strong> magnitudes a Mw (Scordilis 2006: Ms/mb→Mw)
+          y filtrar Mw&nbsp;&ge;&nbsp;4.0.</li>
         <li><strong>Agrupar</strong> eventos a &lt;150&nbsp;km y &lt;30&nbsp;min
-          (componentes conexas). Validado al 99.64&nbsp;% contra la referencia.</li>
+          (componentes conexas).</li>
         <li><strong>Subgrupos</strong> con invariante &le;1 evento por catálogo
           (un sismo = a lo más un reporte por agencia).</li>
         <li><strong>Representante</strong> por prioridad de tipo de magnitud
@@ -84,7 +89,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>sismocat &middot; generado desde <code>seismic_catalogue_pre-declustered_v3.csv</code></span>
+      <span>sismocat &middot; generado desde 12 catálogos crudos (<code>catalogos/</code>) &middot; mapa muestreado</span>
     </div>
   </footer>
 

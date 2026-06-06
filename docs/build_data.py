@@ -1,11 +1,12 @@
-"""Genera web/data/results.json para la GUI a partir del catálogo crudo.
+"""Genera docs/data/results.json para la GUI.
 
-Corre el paso 2.1 (dedup) y computa los datos de las Figuras 2a/2b, el mapa de
-epicentros, las eliminaciones por catálogo y el barrido de sensibilidad. Todo se
-serializa a un único JSON que la página estática carga.
+Acepta una **carpeta** de catálogos crudos (pipeline completo: consolidar +
+homogeneizar + filtrar + dedup) o un **CSV** ya consolidado (solo dedup). Computa
+resumen, Figuras 2a/2b, mapa de epicentros (con downsampling), eliminaciones por
+catálogo y barrido de sensibilidad. Serializa todo a un único JSON.
 
 Uso:
-    python web/build_data.py [INPUT.csv]
+    python docs/build_data.py [catalogos/ | INPUT.csv]
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -21,15 +23,19 @@ sys.path.insert(0, str(ROOT))
 from sismocat.duplicates import DedupConfig  # noqa: E402
 from sismocat.figures import subgroup_variation  # noqa: E402
 from sismocat.io import load_catalog  # noqa: E402
-from sismocat.pipeline import run_dedup  # noqa: E402
+from sismocat.pipeline import consolidate, run_dedup  # noqa: E402
 
-DEFAULT_INPUT = ROOT / "seismic_catalogue_pre-declustered_v3.csv"
+DEFAULT_INPUT = ROOT / "catalogos"
 OUT = Path(__file__).resolve().parent / "data" / "results.json"
+MAP_MAX_POINTS = 45000  # downsample del mapa para que la página cargue ágil
 
 
 def main() -> None:
     inp = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_INPUT
-    df = load_catalog(str(inp))
+    if inp.is_dir():
+        df = consolidate(str(inp))
+    else:
+        df = load_catalog(str(inp))
     res = run_dedup(df)
 
     n = len(res)
@@ -39,12 +45,22 @@ def main() -> None:
     # --- Figura 2: variación por subgrupo ---
     var = subgroup_variation(res)
 
-    # --- Mapa de epicentros (compacto, coords redondeadas) ---
+    # --- Mapa de epicentros (downsample estratificado por kept/removed) ---
+    lon = res["LON"].to_numpy(float)
+    lat = res["LAT"].to_numpy(float)
+    mag = res["MW_HOM"].to_numpy(float)
+    if n > MAP_MAX_POINTS:
+        rng = np.random.default_rng(42)
+        sel = rng.choice(n, MAP_MAX_POINTS, replace=False)
+        sel.sort()
+    else:
+        sel = np.arange(n)
     mp = {
-        "lon": [round(float(x), 3) for x in res["LON"]],
-        "lat": [round(float(x), 3) for x in res["LAT"]],
-        "mag": [round(float(x), 2) for x in res["MW_HOM"]],
-        "removed": [int(x) for x in removed],
+        "lon": [round(float(lon[i]), 3) for i in sel],
+        "lat": [round(float(lat[i]), 3) for i in sel],
+        "mag": [round(float(mag[i]), 2) for i in sel],
+        "removed": [int(removed[i]) for i in sel],
+        "sampled": int(len(sel)),
     }
 
     # --- Eliminados por catálogo ---

@@ -7,3 +7,4 @@ catalogo_sin_duplicados*.csv
 .gstack/
 .gstack/
 **/.gstack/
+catalogo_consolidado_dedup.csv

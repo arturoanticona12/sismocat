@@ -18,7 +18,13 @@ pip install -r requirements.txt   # pandas, numpy
 ## Uso
 
 ```bash
-# Escribe el catálogo sin duplicados (solo eventos conservados):
+# PIPELINE COMPLETO desde los 12 catálogos crudos (consolida + homogeneiza Mw + dedup):
+python -m sismocat.cli pipeline catalogos/ -o catalogo_consolidado_dedup.csv --report
+
+# Solo consolidar (ingesta multi-catálogo + homogeneización Scordilis 2006, sin dedup):
+python -m sismocat.cli consolidate catalogos/ -o consolidado.csv --report
+
+# Solo dedup sobre un catálogo ya consolidado:
 python -m sismocat.cli dedup seismic_catalogue_pre-declustered_v3.csv -o catalogo_sin_duplicados_v3.csv --report
 
 # Todos los eventos con columnas de diagnóstico (g_grupo, g_subgrupo, g_cat_predom, g_es_duplica):

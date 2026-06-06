@@ -14,25 +14,27 @@ distintas antes/después de 1960). Menor rango = mayor prioridad.
 
 from __future__ import annotations
 
-# 1er criterio: tipo de magnitud. Mw > MS > mb > ML > otros (md, etc.).
-MAG_TYPE_PRIORITY = {"mw": 0, "ms": 1, "mb": 2, "ml": 3}
-_OTHER_MAG_RANK = 4
+# 1er criterio: tipo de magnitud. Mw > MS > mb > ML > md > msk > otros.
+# Tabla completa del notebook de consolidación del usuario.
+MAG_TYPE_PRIORITY = {"mw": 1, "ms": 2, "mb": 3, "ml": 4, "md": 5, "msk": 6}
+_OTHER_MAG_RANK = 7
 
-# 2do criterio: agencia, antes de 1960.
-#   IGP (agencia nacional) > SARA > NOAA (grandes eventos históricos) > resto.
-_AGENCY_PRE_1960 = {"IGP": 0, "SARA": 1, "NOAA": 2}
-_OTHER_PRE_RANK = 3
+# 2do criterio: agencia, antes de 1960 (tablas completas del notebook).
+_AGENCY_PRE_1960 = {
+    "IGP": 1, "SARA": 2, "NOAA": 3, "ANSS": 4, "GHE": 5, "SISRA": 6,
+    "ISC-GEM": 7, "ISC-REVIEWED": 8, "ISC-BULLETIN": 9, "USGS": 10,
+    "CSN": 11, "GCMT": 12,
+}
+_OTHER_PRE_RANK = 99
 
 # 2do criterio: agencia, 1960 en adelante.
-#   CMT/GCMT (aporta mecanismo focal) > IGP > ISC-GEM/ISC-REV > SARA (hasta 2013) > resto.
+#   GCMT (aporta mecanismo focal) > IGP > ISC-GEM > ISC-REV > USGS > ... > histéricos.
 _AGENCY_POST_1960 = {
-    "GCMT": 0,
-    "IGP": 1,
-    "ISC-GEM": 2,
-    "ISC-REVIEWED": 2,
-    "SARA": 3,
+    "GCMT": 1, "IGP": 2, "ISC-GEM": 3, "ISC-REVIEWED": 4, "USGS": 5,
+    "ISC-BULLETIN": 6, "CSN": 7, "ANSS": 8, "SARA": 9, "NOAA": 10,
+    "GHE": 11, "SISRA": 12,
 }
-_OTHER_POST_RANK = 4
+_OTHER_POST_RANK = 99
 
 EPOCH_BOUNDARY_YEAR = 1960
 

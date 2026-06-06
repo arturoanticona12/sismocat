@@ -2,6 +2,28 @@
 
 Todas las versiones notables de `sismocat`.
 
+## [0.4.0] — 2026-06-05
+
+### Added (robustificación desde el notebook de consolidación)
+- `sismocat/ingest.py`: ingesta multi-catálogo — lee y limpia los 12 CSV crudos por
+  agencia (normaliza encabezados, tokens NaN, CAT/TYPE_NORM), filtro de validez.
+- `sismocat/homogenize.py`: **homogeneización de magnitudes a Mw (Scordilis 2006)**
+  — ms_to_mw / mb_to_mw / msk_to_mw con flags de fuente y calidad. Política "todos
+  convertibles" + filtro Mw ≥ 4.0.
+- `priorities.py`: tablas de prioridad **completas** del notebook (12 agencias
+  pre/post-1960, tipos mw/ms/mb/ml/md/msk).
+- CLI: nuevos subcomandos `consolidate CARPETA` y `pipeline CARPETA` (end-to-end).
+- `pipeline.consolidate()`: ingesta + homogeneización + filtro en un paso.
+- Tests de Scordilis e ingesta (`test_homogenize.py`, `test_ingest.py`).
+- GUI: regenerada desde los 12 catálogos crudos (mapa con downsampling a 45k puntos).
+
+### Fixed
+- **Bug case-insensitive glob** (Windows): `*.csv` + `*.CSV` leían cada catálogo dos
+  veces → conteos al doble y duplicados exactos en la salida. Atrapado por un test.
+
+### Result (pipeline completo sobre 12 catálogos crudos)
+- 174.307 eventos (Mw ≥ 4) → **115.140 duplicados (66.1%)** → 59.167 únicos.
+
 ## [0.3.0] — 2026-06-05
 
 ### Added

@@ -1,4 +1,4 @@
-"""Orquesta el paso 2.1 completo: agrupar -> subgrupos -> marcar duplicados."""
+"""Orquesta el pipeline: consolidar -> homogeneizar -> filtrar -> dedup (2.1)."""
 
 from __future__ import annotations
 
@@ -7,6 +7,25 @@ import pandas as pd
 
 from .duplicates import DEFAULT_CONFIG, deduplicate_group
 from .grouping import assign_groups
+from .homogenize import MW_HOM_MIN, add_mw_hom
+from .ingest import filter_valid, load_raw_catalogs
+from .timeutil import to_julian_date
+
+
+def consolidate(folder: str, mw_min: float = MW_HOM_MIN) -> pd.DataFrame:
+    """Construye el catálogo consolidado desde los CSV crudos de ``folder``.
+
+    Encadena: ingesta multi-catálogo -> homogeneización de magnitudes a Mw
+    (Scordilis 2006) -> filtro de validez (coords/fecha + MW_HOM >= ``mw_min``).
+    Agrega ``JD`` (Julian Date) para que el resultado entre directo a
+    :func:`run_dedup`.
+    """
+    raw = load_raw_catalogs(folder)
+    raw = add_mw_hom(raw)
+    raw = filter_valid(raw, mw_min)
+    raw["JD"] = to_julian_date(raw.Y, raw.M, raw.D, raw.H.fillna(0),
+                               raw.MN.fillna(0), raw.S.fillna(0))
+    return raw
 
 
 def run_dedup(df: pd.DataFrame, cfg=DEFAULT_CONFIG) -> pd.DataFrame:
